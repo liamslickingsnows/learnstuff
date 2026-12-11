@@ -1,0 +1,630 @@
+/* ===== Tema Warna Semua Halaman ===== */
+
+/* Tema terang (bawaan). Juga dipakai oleh .inverse di halaman yang bertema gelap */
+:root, .theme-dark .inverse {
+  color-scheme: light; /* kontrol bawaan browser (input, scrollbar) ikut tampil terang */
+  --bg: #f4f1ea;       /* warna latar */
+  --fg: #111111;       /* warna teks, garis, dan border */
+  --muted: #4a4a4a;    /* warna teks sekunder yang lebih redup */
+  --hover: #e6e1d6;    /* warna latar saat kursor diarahkan */
+  --error: #a00d25;    /* warna pesan error */
+}
+
+/* Tema gelap: dipakai halaman Sejarah (body.theme-dark) dan bagian gelap (.inverse, .on-dark) */
+.theme-dark, .inverse, .on-dark {
+  color-scheme: dark;
+  --bg: #111111;
+  --fg: #f4f1ea;
+  --muted: #c4bfb3;
+  --hover: #2a2a2a;
+  --error: #ff8a8a;
+}
+
+/* Bagian berlatar kebalikan dari halamannya, memakai warna tema yang sedang aktif */
+.inverse, .on-dark { background: var(--bg); color: var(--fg); }
+
+/* Variabel yang sama di semua tema: warna aksen, font, jarak, dan lengkung sudut */
+:root {
+  --red: #c8102e;        /* satu-satunya warna aksen (tombol utama) */
+  --red-dark: #a00d25;   /* merah lebih gelap untuk hover tombol */
+  --font-display: "Oswald", "Arial Narrow", Impact, sans-serif;                    /* font judul */
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;           /* font isi */
+  --space-section: clamp(2.5rem, 7vw, 6rem); /* jarak atas dan bawah antar bagian, mengecil di HP */
+  --gutter: clamp(1rem, 4vw, 3rem);          /* ruang kosong di kiri dan kanan halaman */
+  --radius: 4px;                             /* lengkung sudut tombol, kartu, dan input */
+}
+
+/* ===== Dasar dan Reset Semua Halaman ===== */
+
+/* Lebar elemen sudah termasuk padding dan border, supaya hitungan ukuran lebih mudah */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Gaya dasar seluruh halaman: font, tinggi baris, warna teks, dan warna latar */
+body {
+  margin: 0;                      /* hapus jarak bawaan browser */
+  font-family: var(--font-body);
+  line-height: 1.6;               /* jarak antar baris agar teks nyaman dibaca */
+  color: var(--fg);
+  background: var(--bg);
+}
+
+/* Gambar tidak pernah lebih lebar dari wadahnya dan rasio aslinya terjaga */
+img { display: block; max-width: 100%; height: auto; }
+
+/* Elemen berlabel hidden selalu tersembunyi, walaupun ada aturan display lain */
+[hidden] { display: none !important; }
+
+/* Kursor berubah jadi tangan di link dan tombol, dan jadi tanda larangan di tombol nonaktif */
+a, button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+/* Garis pada elemen yang sedang difokus keyboard, supaya pengguna tahu posisinya */
+:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+
+/* ===== Komponen Umum Semua Halaman ===== */
+
+/* Pembungkus isi halaman: lebar maksimal 72rem dan selalu di tengah */
+.wrap { width: min(100% - 2 * var(--gutter), 72rem); margin-inline: auto; }
+
+/* Bagian halaman biasa dengan jarak atas dan bawah yang konsisten */
+.section { padding-block: var(--space-section); }
+
+/* Gaya semua judul h1 dan h2: font display, tebal, huruf kapital, rapat */
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* Catatan kecil berwarna redup, misalnya keterangan "masih dummy" */
+.note { margin: 0.75rem 0 0; font-size: 0.95rem; color: var(--muted); }
+
+/* Link di dalam catatan mengikuti warna teks dan ditebalkan */
+.note a { color: inherit; font-weight: 600; }
+
+/* Judul bagian (h2) yang dipakai di halaman Sejarah dan Kontak */
+.section-title { font-size: clamp(1.75rem, 5vw, 3rem); margin-bottom: 2rem; }
+
+/* Header halaman di Koleksi, Sejarah, dan Kontak: judul besar dengan paragraf pengantar */
+.page-head { padding-block: clamp(2rem, 6vw, 4rem); }
+.page-head h1 { font-size: clamp(2.5rem, 9vw, 5rem); }
+.page-head p { max-width: 38rem; margin: 1rem 0 0; font-size: 1.125rem; }
+
+/* Pesan status di bawah formulir (halaman Produk dan Kontak), tinggi dijaga agar layout tidak melompat */
+.form-status { min-height: 1.6em; margin: 1rem 0 0; font-weight: 600; }
+
+/* Pesan status berwarna error saat ada kesalahan */
+.form-status.is-error { color: var(--error); }
+
+/* ===== Header dan Navigasi Semua Halaman ===== */
+
+/* Garis tipis di bawah header sebagai pemisah dari isi halaman */
+.site-header { border-bottom: 2px solid var(--fg); }
+
+/* Baris header: logo di kiri, menu di kanan, dan menu turun ke baris bawah bila layar sempit */
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;            /* boleh turun baris di layar sempit */
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1rem;
+  min-height: 3.5rem;
+}
+
+/* Nama brand di kiri atas, tampil sebagai teks dengan font display */
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Wadah menu navigasi utama */
+.nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+
+/* Setiap link menu, tingginya cukup besar untuk disentuh di HP */
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Garis bawah muncul saat kursor diarahkan ke menu */
+.nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+
+/* Menu halaman yang sedang dibuka diberi garis bawah lebih tebal */
+.nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 3px; }
+
+/* ===== Tombol Semua Halaman ===== */
+
+/* Tombol utama berwarna merah (Explore Collection, Beli sekarang, Kirim pesan, Lihat koleksi) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.75rem 1.75rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--red);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.15s;  /* perubahan warna hover berlangsung halus */
+}
+
+/* Merah lebih gelap saat kursor diarahkan */
+.btn:hover { background: var(--red-dark); }
+
+/* Tombol turun 1px saat ditekan sebagai tanda respons */
+.btn:active { transform: translateY(1px); }
+
+/* Tombol sekunder dengan garis tepi (Simpan ke favorit, Hubungi kami) */
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid var(--fg);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Latar berubah tipis saat kursor diarahkan */
+.btn-outline:hover { background: var(--hover); }
+
+/* Tombol turun 1px saat ditekan */
+.btn-outline:active { transform: translateY(1px); }
+
+/* Tombol favorit yang sedang aktif (aria-pressed true) tampil terisi penuh */
+.btn-outline[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+
+/* ===== Footer Semua Halaman ===== */
+
+/* Footer tipis dengan garis di atasnya */
+.site-footer { padding-block: 0.75rem; border-top: 2px solid var(--fg); font-size: 0.9rem; color: var(--muted); }
+
+/* Isi footer: hak cipta di kiri dan link di kanan, turun ke baris bawah di HP */
+.footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1.5rem; }
+
+/* Hapus jarak bawaan paragraf di footer */
+.footer-inner p { margin: 0; }
+
+/* Wadah link footer, margin negatif meluruskan teks link dengan tepi kiri halaman */
+.footer-nav { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-inline: -0.5rem; }
+
+/* Setiap link footer, tingginya cukup untuk disentuh */
+.footer-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.5rem;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+/* Garis bawah muncul saat link footer di-hover */
+.footer-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ===== Beranda Halaman 1 (index.html) ===== */
+
+/* Gambar banner hero selebar layar dengan rasio 2:1 dan dipotong rapi (cover) */
+.hero-banner { width: 100%; aspect-ratio: 2 / 1; max-height: 70vh; object-fit: cover; }
+
+/* Panel slogan yang naik menimpa tepi bawah banner */
+.hero-panel {
+  position: relative;
+  margin-top: -3rem;       /* negatif agar panel menumpuk di atas banner */
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  width: min(100% - 2 * var(--gutter), 40rem);
+  margin-left: var(--gutter);
+}
+
+/* Ukuran slogan, membesar dan mengecil mengikuti lebar layar */
+.hero-panel h1 { font-size: clamp(2.5rem, 9vw, 5.5rem); }
+
+/* Bagian deskripsi brand di bawah banner */
+.brand-section { padding-block: var(--space-section); }
+
+/* Isi deskripsi brand disusun satu kolom (di layar lebar jadi dua kolom, lihat bagian Responsif) */
+.brand-section .wrap { display: grid; gap: 1.5rem; }
+
+/* Judul deskripsi brand */
+.brand-section h2 { font-size: clamp(1.75rem, 5vw, 3rem); }
+
+/* Paragraf deskripsi brand, lebarnya dibatasi agar enak dibaca */
+.brand-section p { margin: 0; max-width: 38rem; color: var(--muted); font-size: 1.125rem; }
+
+/* Bagian produk unggulan (bagian gelap berisi etalase geser) */
+.featured { padding-block: var(--space-section); }
+
+/* Baris judul di kiri dan tombol panah di kanan */
+.featured-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Judul "Produk unggulan" */
+.featured h2 { font-size: clamp(1.75rem, 5vw, 3rem); }
+
+/* Keterangan kecil di bawah judul produk unggulan */
+.featured-note { margin: 0.5rem 0 0; font-size: 0.9rem; color: var(--muted); }
+
+/* Wadah dua tombol panah geser */
+.carousel-controls { display: flex; gap: 0.5rem; }
+
+/* Tombol panah kiri dan kanan untuk menggeser etalase */
+.carousel-btn {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid var(--fg);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--fg);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+/* Tombol panah terisi penuh saat di-hover, kecuali jika sedang nonaktif */
+.carousel-btn:hover:not(:disabled) { background: var(--fg); color: var(--bg); }
+
+/* Tombol panah turun 1px saat ditekan */
+.carousel-btn:active:not(:disabled) { transform: translateY(1px); }
+
+/* Tombol panah memudar saat sudah di ujung etalase dan tidak bisa digeser lagi */
+.carousel-btn:disabled { opacity: 0.4; }
+
+/* Jalur etalase: kartu berjajar ke samping dan bisa digeser, setiap kartu berhenti pas di tepi (snap) */
+.track {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0 0 1rem;
+  list-style: none;
+  overflow-x: auto;                 /* aktifkan geser horizontal */
+  scroll-snap-type: x mandatory;    /* geseran selalu berhenti pas di satu kartu */
+  scrollbar-width: thin;
+}
+
+/* Satu kartu produk di etalase, warnanya kebalikan dari bagian gelapnya */
+.card {
+  flex: 0 0 min(78%, 18rem);        /* lebar tetap, tidak ikut mengecil di dalam jalur */
+  scroll-snap-align: start;         /* titik berhenti geseran ada di sisi kiri kartu */
+  background: var(--fg);
+  color: var(--bg);
+  border: 2px solid var(--fg);      /* garis tepi agar kartu tetap terlihat saat berubah gelap di atas latar gelap */
+  border-radius: var(--radius);
+  overflow: hidden;                 /* foto ikut terpotong mengikuti sudut kartu */
+}
+
+/* Foto produk di kartu dibuat persegi dan dipotong rapi */
+.card img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+
+/* Ruang teks di bawah foto kartu */
+.card-body { padding: 1rem; }
+
+/* Nama produk memakai font isi biasa, bukan gaya judul h2 atau h3 */
+.card-name {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: none;
+}
+
+/* Jenis produk (High top, Platform, dan sebagainya) berwarna redup */
+.card-type { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.9rem; }
+
+/* Jenis produk di dalam kartu etalase memakai warna kartu dan sedikit transparan */
+.card .card-type { color: var(--bg); opacity: 0.8; }
+
+/* Seluruh kartu etalase adalah satu link ke halaman produk: warna ikut kartu (bukan biru bawaan) dan tanpa garis bawah */
+.card a { display: block; height: 100%; color: inherit; text-decoration: none; }
+
+/* Kartu berubah gelap saat di-hover atau difokus lewat keyboard, seperti kartu di halaman Koleksi */
+.card a:hover,
+.card a:focus-visible { background: var(--bg); color: var(--fg); }
+
+/* Teks jenis produk ikut berganti warna agar tetap terbaca di atas latar yang berubah */
+.card a:hover .card-type,
+.card a:focus-visible .card-type { color: var(--fg); }
+
+/* Garis fokus keyboard digambar di sisi dalam kartu karena sisi luarnya terpotong overflow hidden */
+.card a:focus-visible { outline: 3px solid var(--fg); outline-offset: -6px; }
+
+/* Kartu turun 1px saat ditekan */
+.card a:active { transform: translateY(1px); }
+
+/* Baris tombol Explore Collection di bawah etalase */
+.cta-row { margin-top: 2rem; }
+
+/* ===== Koleksi Halaman 2 (collection.html) ===== */
+
+/* Bagian daftar sepatu dengan jarak atas dan bawah */
+.catalog-section { padding-block: var(--space-section); }
+
+/* Susunan kartu otomatis: sebanyak mungkin kolom selebar minimal 15rem, sisanya turun baris */
+.catalog {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+
+/* Seluruh kartu koleksi adalah satu link besar ke halaman produk, diberi garis tepi */
+.catalog-card a {
+  display: block;
+  height: 100%;                     /* semua kartu dalam satu baris sama tinggi */
+  border: 2px solid var(--fg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Foto sepatu di kartu koleksi dibuat persegi dan dipotong rapi */
+.catalog-card img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+
+/* Kartu berubah warna kebalikan saat di-hover */
+.catalog-card a:hover { background: var(--fg); color: var(--bg); }
+
+/* Teks jenis produk ikut berganti warna saat kartu di-hover agar tetap terbaca */
+.catalog-card a:hover .card-type { color: var(--bg); }
+
+/* Kartu turun 1px saat ditekan */
+.catalog-card a:active { transform: translateY(1px); }
+
+/* ===== Detail Produk Halaman 2 (product.html) ===== */
+
+/* Area utama halaman produk, jarak atasnya lebih kecil karena ada link kembali */
+.product-page { padding-block: 1.5rem var(--space-section); }
+
+/* Link "Kembali ke koleksi" di atas produk */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-bottom: 1rem;
+  color: var(--fg);
+  font-weight: 600;
+}
+
+/* Susunan produk: satu kolom di HP (di layar lebar foto kiri, pilihan kanan, lihat bagian Responsif) */
+.product { display: grid; gap: 2rem; }
+
+/* Foto utama produk berbentuk persegi, isinya diganti JavaScript saat warna dipilih */
+.product-media img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); }
+
+/* Nama produk di halaman detail */
+.product-info h1 { font-size: clamp(2rem, 6vw, 3.5rem); }
+
+/* Jenis produk di bawah nama produk */
+.product-info .card-type { margin-top: 0.5rem; }
+
+.product-price { margin: 1rem 0; font-size: 1.5rem; font-weight: 700; }
+
+.product-description { margin-top: 1rem; }
+
+/* Kelompok pilihan (warna, ukuran, jumlah) tanpa border bawaan fieldset */
+.field { margin: 1.5rem 0 0; padding: 0; border: 0; }
+
+/* Judul setiap kelompok pilihan ditebalkan */
+.field legend, .field > label { display: block; margin-bottom: 0.5rem; padding: 0; font-weight: 700; }
+
+/* Wadah pilihan yang berjajar dan turun baris bila tidak muat */
+.options { position: relative; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+/* Menyembunyikan tombol radio asli, tetapi tetap bisa difokus dan dibaca pembaca layar */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; overflow: hidden; }
+
+/* Pilihan warna: kotak berisi foto kecil dan nama warna */
+.swatch {
+  display: grid;
+  gap: 0.25rem;
+  width: 5.5rem;
+  padding: 0.25rem 0.25rem 0.5rem;
+  border: 2px solid var(--fg);
+  border-radius: var(--radius);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* Foto kecil di pilihan warna */
+.swatch img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 2px; }
+
+/* Latar pilihan warna berubah tipis saat di-hover */
+.swatch:hover { background: var(--hover); }
+
+/* Pilihan ukuran: kotak kecil berisi angka ukuran */
+.size-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 4rem;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  border: 2px solid var(--fg);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+/* Latar pilihan ukuran berubah tipis saat di-hover */
+.size-chip:hover { background: var(--hover); }
+
+/* Warna yang terpilih diberi bingkai tebal di dalam kotaknya */
+input:checked + .swatch { box-shadow: inset 0 0 0 3px var(--fg); }
+
+/* Ukuran yang terpilih terisi penuh */
+input:checked + .size-chip { background: var(--fg); color: var(--bg); }
+
+/* Garis fokus keyboard pada pilihan warna dan ukuran, karena radio aslinya disembunyikan */
+input:focus-visible + label { outline: 3px solid var(--fg); outline-offset: 3px; }
+
+/* Kolom jumlah: tombol kurang, angka, dan tombol tambah dalam satu bingkai */
+.qty { display: inline-flex; border: 2px solid var(--fg); border-radius: var(--radius); }
+
+/* Tombol kurang dan tambah jumlah */
+.qty button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font-size: 1.25rem;
+}
+
+/* Latar tombol jumlah berubah tipis saat di-hover */
+.qty button:hover { background: var(--hover); }
+
+/* Kolom angka jumlah, tampil menyatu tanpa border sendiri */
+.qty input {
+  width: 3.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Baris tombol Beli sekarang dan Simpan ke favorit */
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+/* ===== Sejarah Halaman 3 (history.html) ===== */
+
+/* Kotak video YouTube dengan rasio 16:9 dan bingkai */
+.video {
+  width: 100%;
+  aspect-ratio: 16 / 9;             /* tinggi mengikuti lebar agar video tidak gepeng */
+  overflow: hidden;
+  border: 2px solid var(--fg);
+  border-radius: var(--radius);
+  background: var(--hover);         /* warna sementara saat video belum termuat */
+}
+
+/* Video memenuhi seluruh kotaknya */
+.video iframe { width: 100%; height: 100%; border: 0; }
+
+/* Link cadangan "Buka di YouTube" di bawah video */
+.video-link { display: inline-block; margin-top: 0.75rem; color: var(--fg); font-weight: 600; }
+
+/* Daftar linimasa tanpa tanda bawaan daftar */
+.timeline { margin: 0; padding: 0; list-style: none; }
+
+/* Satu titik linimasa dengan garis pemisah di atasnya */
+.timeline li { display: grid; gap: 0.5rem; padding-block: 1.25rem; border-top: 2px solid var(--fg); }
+
+/* Tahun pada linimasa, besar dan memakai font judul */
+.timeline-year { font-family: var(--font-display); font-size: clamp(1.75rem, 5vw, 2.5rem); font-weight: 700; line-height: 1; }
+
+/* Keterangan peristiwa di linimasa, lebarnya dibatasi agar enak dibaca */
+.timeline-text { margin: 0; max-width: 38rem; color: var(--muted); }
+
+/* Pertanyaan penutup "Apakah kamu tertarik pada produk kami?" di akhir halaman */
+.closing h2 { font-size: clamp(1.75rem, 6vw, 3.5rem); max-width: 40rem; }
+
+/* Paragraf pengantar di bawah pertanyaan penutup */
+.closing p { max-width: 34rem; margin: 1rem 0 0; color: var(--muted); font-size: 1.125rem; }
+
+/* ===== Kontak Halaman 4 (contact.html) ===== */
+
+/* Susunan dua bagian (daftar kontak dan formulir), satu kolom di HP */
+.contact-grid { display: grid; gap: 3rem; }
+
+/* Daftar kontak (email, WhatsApp, Instagram, alamat, jam layanan) */
+.contact-list { margin: 0; }
+
+/* Setiap baris kontak dengan garis pemisah di atasnya */
+.contact-list > div { padding-block: 1rem; border-top: 2px solid var(--fg); }
+
+/* Nama jenis kontak (Email, WhatsApp, dan seterusnya) ditebalkan */
+.contact-list dt { font-weight: 700; }
+
+/* Isi kontak berwarna redup, tanpa jarak bawaan */
+.contact-list dd { margin: 0.25rem 0 0; color: var(--muted); }
+
+/* Link email di daftar kontak */
+.contact-list a { color: var(--fg); font-weight: 600; }
+
+/* Satu baris isian formulir (label dan kolom) */
+.form-row { margin-bottom: 1.25rem; }
+
+/* Label di atas setiap kolom formulir */
+.form-row label { display: block; margin-bottom: 0.5rem; font-weight: 700; }
+
+/* Kolom nama, email, topik, dan pesan memakai gaya yang sama */
+.form-row input,
+.form-row select,
+.form-row textarea {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem;
+  border: 2px solid var(--fg);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--fg);
+  font: inherit;                    /* ikut font halaman, bukan font bawaan browser */
+}
+
+/* Kolom pesan hanya bisa diperbesar ke bawah */
+.form-row textarea { resize: vertical; }
+
+/* Border berganti ke warna error saat isian tidak valid, dicek setelah pengguna selesai mengisi */
+.form-row :user-invalid { border-color: var(--error); }
+
+/* ===== Responsif: Layar Tablet ke Atas (40em, sekitar 640px) ===== */
+@media (min-width: 40em) {
+  /* Beranda Halaman 1: kartu etalase sedikit lebih sempit */
+  .card { flex-basis: 16rem; }
+
+  /* Semua halaman: jarak antar menu navigasi lebih lega */
+  .nav a { padding-inline: 0.75rem; }
+
+  /* Sejarah Halaman 3: tahun di kiri dan keterangan di kanan */
+  .timeline li { grid-template-columns: 11rem 1fr; gap: 2rem; align-items: start; }
+}
+
+/* ===== Responsif: Layar Laptop (56em, sekitar 900px) ===== */
+@media (min-width: 56em) {
+  /* Beranda Halaman 1: judul brand di kiri dan deskripsi di kanan */
+  .brand-section .wrap { grid-template-columns: 1fr 1.2fr; align-items: start; gap: 4rem; }
+
+  /* Beranda Halaman 1: panel slogan menimpa banner lebih dalam */
+  .hero-panel { margin-top: -5rem; }
+
+  /* Detail Produk Halaman 2: foto di kiri dan pilihan beli di kanan */
+  .product { grid-template-columns: 1.1fr 1fr; align-items: start; gap: 4rem; }
+
+  /* Kontak Halaman 4: daftar kontak di kiri dan formulir di kanan */
+  .contact-grid { grid-template-columns: 1fr 1.2fr; gap: 4rem; }
+}
+
+/* ===== Aksesibilitas Semua Halaman ===== */
+
+/* Bagi pengguna yang mematikan animasi di perangkatnya, semua transisi dan geseran halus ikut dimatikan */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
