@@ -1,5 +1,5 @@
-<?php 
-include 'config/koneksi.php';
+<?php
+require_once __DIR__ . '/../config/koneksi.php';
 
 $username = "admin";
 $email = "admin@gmail.com";

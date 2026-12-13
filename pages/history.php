@@ -9,17 +9,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&display=swap">
   <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/cart-count.js" defer></script>
+  <script src="../assets/js/store-ui.js" defer></script>
 </head>
 <body>
 
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="index.html">C-Lovers (⊙_⊙)？</a>
+      <a class="brand" href="index.php">C-Lovers (⊙_⊙)？</a>
       <nav class="nav" aria-label="Navigasi utama">
-        <a href="index.html">Beranda</a>
+        <a href="index.php">Beranda</a>
         <a href="collection.php">Koleksi</a>
-        <a href="history.html" aria-current="page">Sejarah</a>
-        <a href="contact.html">Kontak</a>
+        <a href="history.php" aria-current="page">Sejarah</a>
+        <a href="contact.php">Kontak</a>
+        <a class="nav-cart" href="cart.php" aria-label="Keranjang">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L21 7H6"/>
+            <circle cx="9.5" cy="19" r="1.5"/>
+            <circle cx="17.5" cy="19" r="1.5"/>
+          </svg>
+          <span data-cart-count>0</span>
+        </a>
       </nav>
     </div>
   </header>
@@ -86,7 +96,7 @@
         <p>Lihat sepatunya langsung, atau tanyakan dulu lewat halaman kontak.</p>
         <div class="actions">
           <a class="btn" href="collection.php">Lihat koleksi</a>
-          <a class="btn-outline" href="contact.html">Hubungi kami</a>
+          <a class="btn-outline" href="contact.php">Hubungi kami</a>
         </div>
       </div>
     </section>
@@ -96,10 +106,10 @@
     <div class="wrap footer-inner">
       <p>&copy; 2026 C-Lovers. Proyek tugas kuliah, bukan situs resmi Converse.</p>
       <nav class="footer-nav" aria-label="Navigasi footer">
-        <a href="index.html">Beranda</a>
+        <a href="index.php">Beranda</a>
         <a href="collection.php">Koleksi</a>
-        <a href="history.html">Sejarah</a>
-        <a href="contact.html">Kontak</a>
+        <a href="history.php">Sejarah</a>
+        <a href="contact.php">Kontak</a>
       </nav>
     </div>
   </footer>

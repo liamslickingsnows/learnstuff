@@ -89,6 +89,8 @@ $products = mysqli_fetch_all($result, MYSQLI_ASSOC);
             <a class="brand" href="products.php">C-Lovers Admin</a>
             <nav class="nav">
                 <a href="products.php" aria-current="page">Produk</a>
+                <a href="featured-products.php">Produk Unggulan</a>
+                <a href="transactions.php">Transaksi</a>
                 <a href="logout.php">Logout</a>
             </nav>
         </div>
@@ -124,7 +126,6 @@ $products = mysqli_fetch_all($result, MYSQLI_ASSOC);
                         <th>Harga</th>
                         <th>Variasi warna</th>
                         <th>Total stok</th>
-                        <th>Status</th>
                         <th>Aksi</th>
                     </tr>
                 </thead>
@@ -139,7 +140,6 @@ $products = mysqli_fetch_all($result, MYSQLI_ASSOC);
                             <td><?= e(rupiah($p['price'])) ?></td>
                             <td><?= (int)$p['variant_count'] ?></td>
                             <td><?= (int)$p['total_stock'] ?></td>
-                            <td><?= e($p['status']) ?></td>
                             <td>
                                 <div class="action-links">
                                     <a href="product-edit.php?id=<?= (int)$p['id'] ?>">Edit</a>
@@ -155,7 +155,7 @@ $products = mysqli_fetch_all($result, MYSQLI_ASSOC);
 
                     <?php if (!$products): ?>
                         <tr>
-                            <td colspan="7">Belum ada produk. Klik Tambah produk untuk memulai.</td>
+                            <td colspan="6">Belum ada produk. Klik Tambah produk untuk memulai.</td>
                         </tr>
                     <?php endif; ?>
                 </tbody>

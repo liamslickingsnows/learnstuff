@@ -54,7 +54,7 @@ $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
-    foreach (['product_code', 'name', 'category', 'short_description', 'description', 'price', 'status'] as $field) {
+    foreach (['product_code', 'name', 'category', 'short_description', 'description', 'price'] as $field) {
         if (isset($_POST[$field]) && !is_array($_POST[$field])) {
             $product[$field] = trim((string)$_POST[$field]);
         }
@@ -67,7 +67,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         $name = $product['name'];
         $price = filter_var($product['price'], FILTER_VALIDATE_FLOAT);
-        $status = $product['status'];
         $code = trim((string)$product['product_code']) !== '' ? trim((string)$product['product_code']) : null;
         $category = (string)$product['category'];
         $shortDescription = (string)$product['short_description'];
@@ -75,9 +74,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($name === '' || strlen($name) > 150 || $price === false || !is_finite((float)$price) || $price < 0) {
             throw new RuntimeException('Nama produk dan harga yang valid wajib diisi.');
-        }
-        if (!in_array($status, ['active', 'inactive'], true)) {
-            throw new RuntimeException('Status produk tidak valid.');
         }
         if ($code !== null && strlen($code) > 50) {
             throw new RuntimeException('Kode produk maksimal 50 karakter.');
@@ -99,7 +95,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $shortDescription,
             $description,
             $price,
-            $status,
+            'active',
             $id
         );
         $updateProduct->execute();
@@ -225,7 +221,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <header class="site-header">
         <div class="wrap">
             <a class="brand" href="products.php">C-Lovers Admin</a>
-            <nav class="nav"><a href="products.php">Kembali ke produk</a><a href="logout.php">Logout</a></nav>
+            <nav class="nav"><a href="products.php">Produk</a><a href="featured-products.php">Produk Unggulan</a><a href="transactions.php">Transaksi</a><a href="logout.php">Logout</a></nav>
         </div>
     </header>
     <main class="wrap admin-form">
@@ -245,11 +241,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <textarea id="description" name="description"><?= e($product['description']) ?></textarea>
             <label for="price">Harga *</label>
             <input id="price" type="number" name="price" min="0" step="0.01" required value="<?= e((string)$product['price']) ?>">
-            <label for="status">Status</label>
-            <select id="status" name="status">
-                <option value="active" <?= $product['status'] === 'active' ? 'selected' : '' ?>>Active</option>
-                <option value="inactive" <?= $product['status'] === 'inactive' ? 'selected' : '' ?>>Inactive</option>
-            </select>
 
             <h2 style="margin-top:2rem">Variasi warna yang tersedia</h2>
             <?php if (!$variants): ?><p>Belum ada variasi warna untuk produk ini.</p><?php endif; ?>

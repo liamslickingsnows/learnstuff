@@ -10,7 +10,7 @@ $placeholderImage = '../assets/img/product-1.jpeg';
 if ($productId && $productId > 0) {
     $statement = $conn->prepare(
         "SELECT id, name, category, short_description, description, price
-         FROM products WHERE id = ? AND status = 'active' LIMIT 1"
+         FROM products WHERE id = ? LIMIT 1"
     );
     $statement->bind_param('i', $productId);
     $statement->execute();
@@ -59,16 +59,26 @@ $initialImage = $variants ? $variants[0]['images'][0] : $placeholderImage;
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&display=swap">
   <link rel="stylesheet" href="../assets/css/style.css">
   <script src="../assets/js/product.js" defer></script>
+  <script src="../assets/js/cart-count.js" defer></script>
+  <script src="../assets/js/store-ui.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="index.html">C-Lovers =w=</a>
+      <a class="brand" href="index.php">C-Lovers =w=</a>
       <nav class="nav" aria-label="Navigasi utama">
-        <a href="index.html">Beranda</a>
+        <a href="index.php">Beranda</a>
         <a href="collection.php">Koleksi</a>
-        <a href="history.html">Sejarah</a>
-        <a href="contact.html">Kontak</a>
+        <a href="history.php">Sejarah</a>
+        <a href="contact.php">Kontak</a>
+        <a class="nav-cart" href="cart.php" aria-label="Keranjang">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L21 7H6"/>
+            <circle cx="9.5" cy="19" r="1.5"/>
+            <circle cx="17.5" cy="19" r="1.5"/>
+          </svg>
+          <span data-cart-count>0</span>
+        </a>
       </nav>
     </div>
   </header>
@@ -77,7 +87,7 @@ $initialImage = $variants ? $variants[0]['images'][0] : $placeholderImage;
     <a class="back-link" href="collection.php">Kembali ke koleksi</a>
 
     <?php if ($product): ?>
-      <article class="product" data-product data-product-id="<?= (int)$product['id'] ?>">
+      <article class="product" data-product data-product-id="<?= (int)$product['id'] ?>" data-product-price="<?= (float)$product['price'] ?>">
         <div class="product-media">
           <img data-image src="<?= e($initialImage) ?>" width="600" height="600" alt="Foto <?= e($product['name']) ?>">
         </div>
@@ -120,8 +130,20 @@ $initialImage = $variants ? $variants[0]['images'][0] : $placeholderImage;
               </fieldset>
 
               <fieldset class="field">
-                <legend>Ukuran (EU) — demo</legend>
-                <div class="options" data-sizes></div>
+                <legend>Ukuran (EU)</legend>
+                <div class="options" data-sizes>
+                  <?php for ($size = 36; $size <= 44; $size++): ?>
+                    <input
+                      class="visually-hidden"
+                      type="radio"
+                      name="size"
+                      id="size-<?= $size ?>"
+                      value="<?= $size ?>"
+                      <?= $size === 39 ? 'checked' : '' ?>
+                      required>
+                    <label class="size-chip" for="size-<?= $size ?>"><?= $size ?></label>
+                  <?php endfor; ?>
+                </div>
               </fieldset>
 
               <div class="field">
@@ -136,8 +158,12 @@ $initialImage = $variants ? $variants[0]['images'][0] : $placeholderImage;
               <div class="actions">
                 <button class="btn" type="submit" data-buy>Beli sekarang</button>
                 <button class="btn-outline" type="button" data-favorite aria-pressed="false">
-                  <span data-favorite-icon aria-hidden="true">&#9825;</span>
-                  <span data-favorite-text>Simpan ke favorit</span>
+                  <svg data-favorite-icon viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                    <path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L21 7H6" />
+                    <circle cx="9.5" cy="19" r="1.5" />
+                    <circle cx="17.5" cy="19" r="1.5" />
+                  </svg>
+                  <span data-favorite-text>Tambah ke keranjang</span>
                 </button>
               </div>
               <p class="form-status" data-status role="status"></p>
