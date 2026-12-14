@@ -34,7 +34,7 @@ $products = mysqli_fetch_all($result, MYSQLI_ASSOC);
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="index.php">C-Lovers OwO</a>
+      <a class="brand" href="index.php">C-Lovers -w-</a>
       <nav class="nav" aria-label="Navigasi utama">
         <a href="index.php">Beranda</a>
         <a href="collection.php" aria-current="page">Koleksi</a>

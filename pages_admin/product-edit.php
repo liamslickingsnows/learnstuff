@@ -71,6 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $category = (string)$product['category'];
         $shortDescription = (string)$product['short_description'];
         $description = (string)$product['description'];
+        $status = 'active';
 
         if ($name === '' || strlen($name) > 150 || $price === false || !is_finite((float)$price) || $price < 0) {
             throw new RuntimeException('Nama produk dan harga yang valid wajib diisi.');
@@ -95,7 +96,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $shortDescription,
             $description,
             $price,
-            'active',
+            $status,
             $id
         );
         $updateProduct->execute();
